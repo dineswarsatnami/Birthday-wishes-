@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Special Day 🌸</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI';
+    background: linear-gradient(to bottom, #0b0c2a, #1a1b4b);
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* 🌌 Moving sky */
+.stars, .stars2, .stars3 {
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  z-index: 0;
+}
+.stars {
+  background-image: radial-gradient(#fff 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: moveStars 60s linear infinite;
+}
+.stars2 {
+  background-image: radial-gradient(#ffb3ec 2px, transparent 2px);
+  background-size: 100px 100px;
+  animation: moveStars 120s linear infinite;
+}
+.stars3 {
+  background-image: radial-gradient(#a0c4ff 3px, transparent 3px);
+  background-size: 150px 150px;
+  animation: moveStars 180s linear infinite;
+}
+@keyframes moveStars {
+  to { transform: translate(-50%,-50%); }
+}
+
+/* 🎬 CINEMATIC INTRO */
+#intro {
+    position:fixed;
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle at center, #000 40%, #02021a 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:5;
+    overflow:hidden;
+}
+
+/* Glow overlay */
+#intro::after {
+    content:'';
+    position:absolute;
+    width:200%;
+    height:200%;
+    background: radial-gradient(circle, transparent, rgba(0,0,0,0.9));
+}
+
+/* TEXT STYLE */
+.fadeText {
+    font-size:8vw; /* responsive large */
+    font-weight:900;
+    opacity:0;
+    letter-spacing:3px;
+    transform:scale(0.8);
+    animation: cinematicText 2.5s forwards;
+}
+
+/* First line */
+.fadeText:nth-child(1){
+    animation-delay:0.5s;
+}
+
+/* Second line */
+.fadeText:nth-child(2){
+    animation-delay:2.5s;
+}
+
+/* MAIN NAME */
+.fadeText:nth-child(3){
+    font-size:10vw;
+    color:#ff7eb3;
+    text-shadow:
+        0 0 20px #ff7eb3,
+        0 0 40px #ff7eb3,
+        0 0 80px #ffb3ec;
+    animation-delay:4.5s;
+}
+
+/* Animation */
+@keyframes cinematicText {
+    0% {
+        opacity:0;
+        transform:scale(0.5) translateY(50px);
+        filter:blur(10px);
+    }
+    60% {
+        opacity:1;
+        transform:scale(1.05);
+        filter:blur(0);
+    }
+    100% {
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* Fade out intro */
+#intro.fadeOut {
+    animation: fadeOut 2s forwards;
+}
+@keyframes fadeOut {
+    to { opacity:0; visibility:hidden; }
+}
+
+/* 🌸 Glass UI */
+.container {
+    margin-top:60px;
+    position:relative;
+    z-index:2;
+    background:rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+}
+
+/* Buttons */
+button {
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:25px;
+background: linear-gradient(45deg,#ff7eb3,#7afcff);
+color:black;
+font-weight:bold;
+box-shadow:0 0 15px rgba(255,255,255,0.6);
+}
+
+.hidden { display:none; }
+
+/* Balloon */
+.balloon { font-size:60px; animation:float 3s infinite; }
+@keyframes float { 50%{transform:translateY(-20px);} }
+
+/* Fireworks */
+.firework {
+position:fixed;
+width:10px;height:10px;
+background:#fff;
+border-radius:50%;
+animation:explode 1s ease-out infinite;
+}
+@keyframes explode { to{transform:scale(5);opacity:0;} }
+
+/* Petals */
+.petal {
+position:fixed;
+top:-20px;
+font-size:18px;
+animation:fall 8s linear infinite;
+}
+@keyframes fall {
+to{transform:translateY(100vh) rotate(360deg);}
+}
+
+/* KitKat */
+.kitkat {
+position:fixed;
+bottom:10px;
+left:10px;
+width:120px;
+z-index:2;
+animation:float 5s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌌 Background -->
+<div class="stars"></div>
+<div class="stars2"></div>
+<div class="stars3"></div>
+
+<!-- 🍫 KitKat -->
+<img src="https://i.imgur.com/1bX5QH6.png" class="kitkat">
+
+<!-- 🎬 INTRO -->
+<div id="intro">
+    <div class="fadeText">✨ A Special Moment</div>
+    <div class="fadeText">🌸 A Beautiful Celebration</div>
+    <div class="fadeText">🎂 DIBYA 🎂</div>
+</div>
+
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3">
+</audio>
+
+<!-- LOGIN -->
+<div id="login" class="container hidden">
+<h1>🔐 Enter Password</h1>
+<input type="password" id="pass">
+<br><br>
+<button onclick="checkPass()">Continue ✨</button>
+<p id="error"></p>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="container hidden">
+
+<h1>🌸 Happy Birthday Dibya 🌸</h1>
+<h3>09 April</h3>
+
+<div id="step1">
+<p>🕯 Blow the candle</p>
+<button onclick="nextStep(1)">Blow ✨</button>
+</div>
+
+<div id="step2" class="hidden">
+<p class="balloon">🎈</p>
+<button onclick="nextStep(2)">Burst 💥</button>
+</div>
+
+<div id="step3" class="hidden">
+<p>🎂 Cut the cake</p>
+<button onclick="nextStep(3)">Cut 🍰</button>
+</div>
+
+<div id="final" class="hidden">
+<h2 id="typing"></h2>
+</div>
+
+</div>
+
+<script>
+
+// Intro timing
+setTimeout(()=>{
+document.getElementById("intro").classList.add("fadeOut");
+},8000);
+
+setTimeout(()=>{
+document.getElementById("login").classList.remove("hidden");
+},9000);
+
+// Password
+function checkPass(){
+if(pass.value==="09/04/08"){
+login.style.display="none";
+main.classList.remove("hidden");
+startFireworks();
+startPetals();
+}else{
+error.innerText="Incorrect password ❌";
+}
+}
+
+// Steps
+function nextStep(step){
+document.getElementById("step"+step).style.display="none";
+if(step<3){
+document.getElementById("step"+(step+1)).classList.remove("hidden");
+}else{
+showFinal();
+}
+}
+
+function showFinal(){
+final.classList.remove("hidden");
+typeMessage();
+}
+
+// Typing message
+let typingEl = document.getElementById("typing");
+
+function typeMessage(){
+let msg="Wishing you a wonderful April Birthday! ✨ Just like spring, may your life be filled with new beginnings, growth, and bright moments. Enjoy your special day!";
+let i=0;
+function typing(){
+if(i<msg.length){
+typingEl.innerHTML+=msg[i];
+i++;
+setTimeout(typing,40);
+}
+}
+typing();
+}
+
+// Effects
+function startFireworks(){
+setInterval(()=>{
+let f=document.createElement("div");
+f.className="firework";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+},300);
+}
+
+function startPetals(){
+setInterval(()=>{
+let p=document.createElement("div");
+p.className="petal";
+p.innerHTML="🌸";
+p.style.left=Math.random()*100+"vw";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),8000);
+},400);
+}
+
+</script>
+
+</body>
+</html>
